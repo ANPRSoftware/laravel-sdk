@@ -68,7 +68,7 @@ Per-character classification on cropped plates:
 - **OCR in English and Arabic** - Read plate code and number with per-character confidence scores
 - **Classification** - Identify country, emirate, plate color, type (private, taxi, diplomatic, police...), size and text color
 - **UK Registrations** - Read UK number plates and decode the format, nation, issuing region and issue period
-- **Vehicle Recognition** - Body type, color, view angle, brand and model, on the same call or on their own
+- **Vehicle Recognition** - [Car recognition](https://anpr.software/car-recognition-api): body type, color, view angle, [brand](https://anpr.software/car-brand-recognition-api) and [model](https://anpr.software/car-model-recognition-api), on the same call or on their own
 - **Multi-Plate and Multi-Vehicle** - Read every plate in an image and link each one to its vehicle
 - **Queued Frames** - Submit bursts of camera frames for background processing
 - **Plate Logo** - Replace the plate in a vehicle photo with your logo
@@ -556,6 +556,9 @@ Anpr::detect(new SplFileInfo('/path/to/image.jpg'));
 - [Kuwait license plate recognition](https://anpr.software/kuwait-license-plate-recognition-api)
 - [Bahrain license plate recognition](https://anpr.software/bahrain-license-plate-recognition-api)
 - [Oman license plate recognition](https://anpr.software/oman-license-plate-recognition-api)
+- [Car recognition API](https://anpr.software/car-recognition-api)
+- [Car brand recognition API](https://anpr.software/car-brand-recognition-api)
+- [Car model recognition API](https://anpr.software/car-model-recognition-api)
 - [ANPR software for parking and access control](https://anpr.software)
 - [Arabic license plate recognition](https://anpr.software)
 - [Smart parking ANPR platform](https://anpr.software)
