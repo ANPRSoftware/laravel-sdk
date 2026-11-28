@@ -98,7 +98,7 @@ An account may be licensed for a subset of countries. Plates from a country you 
 ## Installation
 
 ```bash
-composer require ANPRSoftware/laravel-sdk
+composer require anprsoftware/laravel-sdk
 ```
 
 Add your API key to `.env`:
