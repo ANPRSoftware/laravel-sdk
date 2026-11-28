@@ -1,7 +1,7 @@
 {
     "name": "anpr/laravel-sdk",
-    "description": "Laravel SDK for ANPR.Software — UAE license plate detection API",
-    "keywords": ["laravel", "anpr", "license-plate", "uae", "ocr", "detection"],
+    "description": "Laravel SDK for ANPR.Software — automatic number plate recognition API",
+    "keywords": ["laravel", "anpr", "alpr", "license-plate", "number-plate", "uk", "uae", "saudi-arabia", "qatar", "kuwait", "bahrain", "oman", "ocr", "detection"],
     "license": "MIT",
     "require": {
         "php": "^8.1",

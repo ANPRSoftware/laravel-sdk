@@ -4,35 +4,64 @@
     "plates": [
         {
             "plate_id": 0,
-            "position": {
-                "x1": 120,
-                "y1": 340,
-                "x2": 280,
-                "y2": 390
-            },
-            "confidence": 0.952,
+            "car_id": null,
+            "position": {"x1": 420, "y1": 610, "x2": 640, "y2": 680},
+            "detection_confidence": 0.95,
             "text": {
-                "plate_code_en": "AZ",
-                "plate_code_ar": "\u0623\u0645",
-                "plate_number_en": "53",
-                "plate_number_ar": "\u0665\u0663",
+                "plate_code_en": "S",
+                "plate_code_ar": "",
+                "plate_number_en": "2393",
+                "plate_number_ar": "",
                 "characters": [
-                    {"class": "A", "confidence": 0.96},
-                    {"class": "Z", "confidence": 0.94},
-                    {"class": "5", "confidence": 0.92},
-                    {"class": "3", "confidence": 0.90}
-                ]
+                    {"char": "S", "ocr_class": "S", "script": "en", "confidence": 0.97, "bbox": [14, 12, 40, 58]},
+                    {"char": "2", "ocr_class": "2", "script": "en", "confidence": 0.96, "bbox": [70, 12, 96, 58]},
+                    {"char": "3", "ocr_class": "3", "script": "en", "confidence": 0.94, "bbox": [100, 12, 126, 58]},
+                    {"char": "9", "ocr_class": "9", "script": "en", "confidence": 0.91, "bbox": [130, 12, 156, 58]},
+                    {"char": "3", "ocr_class": "3", "script": "en", "confidence": 0.95, "bbox": [160, 12, 186, 58]}
+                ],
+                "confidence": 0.946,
+                "min_char_confidence": 0.91,
+                "plate_number_ar_source": "none",
+                "plate_code_ar_source": "none"
             },
             "attributes": {
                 "country": "uae",
                 "emirate": "dubai",
                 "color": "white",
                 "type": "private",
-                "size": "long"
+                "size": "long",
+                "text_color": "black"
+            },
+            "quality": {
+                "plate_width_px": 220,
+                "plate_height_px": 70,
+                "band": "optimal",
+                "note": "Plate is large enough for a dependable read."
             }
         }
     ],
-    "response_time_ms": 390,
-    "cost": 0.02,
-    "timestamp": "2026-02-13T10:30:00.000000"
+    "body": {
+        "label": "suv",
+        "confidence": 0.87,
+        "probs": {"suv": 0.87, "sedan": 0.06, "hatchback": 0.03, "wagon": 0.02, "pickup": 0.01, "minivan": 0.01, "coupe": 0.0, "convertible": 0.0},
+        "car_bbox": {"x1": 120, "y1": 240, "x2": 980, "y2": 880},
+        "car_confidence": 0.96,
+        "color": {"name": "white", "hex": "#f2f2f2", "rgb": [242, 242, 242], "confidence": 0.93},
+        "position": {"label": "front", "confidence": 0.92, "probs": {}},
+        "brand": {"label": "Toyota", "confidence": 0.9, "probs": {}},
+        "model": {"label": "Toyota|Land Cruiser", "confidence": 0.84, "probs": {}},
+        "make_model": {
+            "brand": "Toyota",
+            "brand_confidence": 0.9,
+            "model": "Land Cruiser",
+            "model_full": "Toyota|Land Cruiser",
+            "model_confidence": 0.84,
+            "brand_uncertain": false,
+            "decision": "agreement"
+        }
+    },
+    "unlicensed": [],
+    "cost": 0.01,
+    "credits": 2,
+    "timestamp": "2026-11-26T10:30:00.000000"
 }

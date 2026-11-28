@@ -1,0 +1,26 @@
+{
+    "success": true,
+    "body": {
+        "label": "coupe",
+        "confidence": 0.75,
+        "probs": {"coupe": 0.75, "sedan": 0.12, "convertible": 0.08, "hatchback": 0.03, "wagon": 0.01, "suv": 0.01, "pickup": 0.0, "minivan": 0.0},
+        "car_bbox": {"x1": 80, "y1": 160, "x2": 1180, "y2": 760},
+        "car_confidence": 0.97,
+        "color": {"name": "gray_silver", "hex": "#b8b8b8", "rgb": [184, 184, 184], "confidence": 0.9},
+        "position": {"label": "semiside_front_left", "confidence": 0.88, "probs": {}},
+        "brand": {"label": "Porsche", "confidence": 0.95, "probs": {}},
+        "model": {"label": "Porsche|911", "confidence": 0.89, "probs": {}},
+        "make_model": {
+            "brand": "Porsche",
+            "brand_confidence": 0.95,
+            "model": "911",
+            "model_full": "Porsche|911",
+            "model_confidence": 0.89,
+            "brand_uncertain": false,
+            "decision": "agreement"
+        }
+    },
+    "cost": 0.005,
+    "credits": 1,
+    "timestamp": "2026-11-26T10:30:00.000000"
+}

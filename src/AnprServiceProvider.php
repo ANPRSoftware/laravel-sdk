@@ -17,7 +17,7 @@ class AnprServiceProvider extends ServiceProvider
 
             $transport = new HttpTransport(
                 baseUrl:      $config['base_url'],
-                apiKey:       $config['api_key'],
+                apiKey:       (string) ($config['api_key'] ?? ''),
                 timeout:      $config['timeout'],
                 retryTimes:   $config['retries']['times'],
                 retrySleepMs: $config['retries']['sleep_ms'],
@@ -42,6 +42,5 @@ class AnprServiceProvider extends ServiceProvider
                 __DIR__ . '/../database/migrations/' => database_path('migrations'),
             ], 'anpr-migrations');
         }
-
     }
 }

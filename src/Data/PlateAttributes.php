@@ -2,39 +2,23 @@
 
 namespace Anpr\LaravelSdk\Data;
 
+use Anpr\LaravelSdk\Data\Concerns\HasData;
+
+/**
+ * Plate classification: `country`, `emirate`, `color`, `type`, `size`, `text_color`.
+ *
+ * Any value can be "unknown". For UK plates `type` is the registration format.
+ */
 final class PlateAttributes implements \JsonSerializable
 {
+    use HasData;
+
     public function __construct(
-        private readonly array $attributes,
+        private readonly array $data,
     ) {}
 
     public static function fromArray(array $data): self
     {
         return new self($data);
-    }
-
-    public function __get(string $name): mixed
-    {
-        return $this->attributes[$name] ?? null;
-    }
-
-    public function __isset(string $name): bool
-    {
-        return isset($this->attributes[$name]);
-    }
-
-    public function get(string $key, mixed $default = null): mixed
-    {
-        return $this->attributes[$key] ?? $default;
-    }
-
-    public function toArray(): array
-    {
-        return $this->attributes;
-    }
-
-    public function jsonSerialize(): array
-    {
-        return $this->attributes;
     }
 }

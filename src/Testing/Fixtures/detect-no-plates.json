@@ -2,7 +2,9 @@
     "success": true,
     "plates_found": 0,
     "plates": [],
-    "response_time_ms": 120,
-    "cost": 0.0,
-    "timestamp": "2026-02-13T10:30:00.000000"
+    "body": null,
+    "unlicensed": [],
+    "cost": 0.005,
+    "credits": 1,
+    "timestamp": "2026-11-26T10:30:00.000000"
 }

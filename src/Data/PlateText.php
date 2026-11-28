@@ -2,8 +2,18 @@
 
 namespace Anpr\LaravelSdk\Data;
 
+use Anpr\LaravelSdk\Data\Concerns\HasData;
+
+/**
+ * Plate text: `plate_code_en`, `plate_code_ar`, `plate_number_en`, `plate_number_ar`,
+ * `confidence` (mean of the per-character scores) and `min_char_confidence` (weakest character).
+ *
+ * UK plates have no code group: the whole registration is in `plate_number_en`.
+ */
 final class PlateText implements \JsonSerializable
 {
+    use HasData;
+
     private array $data;
 
     /** @var PlateCharacter[] */
@@ -24,40 +34,33 @@ final class PlateText implements \JsonSerializable
         return new self($data);
     }
 
-    public function __get(string $name): mixed
-    {
-        return $this->data[$name] ?? null;
-    }
-
-    public function __isset(string $name): bool
-    {
-        return isset($this->data[$name]);
-    }
-
-    /** Full plate text in English (e.g. "S 2393"). */
+    /** Full plate text in Latin characters (e.g. "S 2393" or "BK 24 XRF"). */
     public function fullEn(): string
     {
         return trim(($this->data['plate_code_en'] ?? '') . ' ' . ($this->data['plate_number_en'] ?? ''));
     }
 
-    /** Full plate text in Arabic. */
+    /** Full plate text in Arabic. Empty for plates with no Arabic text. */
     public function fullAr(): string
     {
         return trim(($this->data['plate_code_ar'] ?? '') . ' ' . ($this->data['plate_number_ar'] ?? ''));
     }
 
+    /**
+     * Whether every character was read with at least the given confidence.
+     *
+     * A plate number is not partially correct, so gate on the weakest character
+     * rather than on the mean. Returns false when nothing was read.
+     */
+    public function isConfident(float $threshold = 0.5): bool
+    {
+        $min = $this->data['min_char_confidence'] ?? null;
+
+        return $min !== null && $min >= $threshold;
+    }
+
     public function __toString(): string
     {
         return $this->fullEn();
-    }
-
-    public function toArray(): array
-    {
-        return $this->data;
-    }
-
-    public function jsonSerialize(): array
-    {
-        return $this->data;
     }
 }

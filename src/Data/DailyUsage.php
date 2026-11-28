@@ -2,8 +2,13 @@
 
 namespace Anpr\LaravelSdk\Data;
 
+use Anpr\LaravelSdk\Data\Concerns\HasData;
+
+/** One day of usage: `date`, `requests`, `plates_detected`, `cost`. */
 final class DailyUsage implements \JsonSerializable
 {
+    use HasData;
+
     public function __construct(
         private readonly array $data,
     ) {}
@@ -11,25 +16,5 @@ final class DailyUsage implements \JsonSerializable
     public static function fromArray(array $data): self
     {
         return new self($data);
-    }
-
-    public function __get(string $name): mixed
-    {
-        return $this->data[$name] ?? null;
-    }
-
-    public function __isset(string $name): bool
-    {
-        return isset($this->data[$name]);
-    }
-
-    public function toArray(): array
-    {
-        return $this->data;
-    }
-
-    public function jsonSerialize(): array
-    {
-        return $this->data;
     }
 }

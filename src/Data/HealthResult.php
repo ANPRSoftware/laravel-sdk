@@ -2,8 +2,12 @@
 
 namespace Anpr\LaravelSdk\Data;
 
+use Anpr\LaravelSdk\Data\Concerns\HasData;
+
 final class HealthResult implements \JsonSerializable
 {
+    use HasData;
+
     public function __construct(
         private readonly array $data,
     ) {}
@@ -13,28 +17,8 @@ final class HealthResult implements \JsonSerializable
         return new self($data);
     }
 
-    public function __get(string $name): mixed
-    {
-        return $this->data[$name] ?? null;
-    }
-
-    public function __isset(string $name): bool
-    {
-        return isset($this->data[$name]);
-    }
-
     public function isHealthy(): bool
     {
         return ($this->data['status'] ?? '') === 'healthy';
-    }
-
-    public function toArray(): array
-    {
-        return $this->data;
-    }
-
-    public function jsonSerialize(): array
-    {
-        return $this->data;
     }
 }

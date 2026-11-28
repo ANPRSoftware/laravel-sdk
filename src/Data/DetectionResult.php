@@ -2,12 +2,26 @@
 
 namespace Anpr\LaravelSdk\Data;
 
+use Anpr\LaravelSdk\Data\Concerns\HasData;
+
+/**
+ * Detection response: `success`, `plates_found`, `unlicensed`, `cost`, `credits`, `timestamp`,
+ * plus the typed `plates`, `body` and `cars` objects.
+ */
 final class DetectionResult implements \JsonSerializable
 {
+    use HasData;
+
     private array $data;
 
     /** @var PlateData[] */
     public readonly array $plates;
+
+    /** The main vehicle. Null when vehicle analysis was skipped (`plate_only`). */
+    public readonly ?Vehicle $body;
+
+    /** @var Vehicle[] Every vehicle in the image. Filled with the `all_cars` option only. */
+    public readonly array $cars;
 
     public function __construct(array $data)
     {
@@ -16,22 +30,19 @@ final class DetectionResult implements \JsonSerializable
             $data['plates'] ?? []
         );
 
+        $this->body = isset($data['body']) ? Vehicle::fromArray($data['body']) : null;
+
+        $this->cars = array_map(
+            fn (array $c) => Vehicle::fromArray($c),
+            $data['cars'] ?? []
+        );
+
         $this->data = $data;
     }
 
     public static function fromArray(array $data): self
     {
         return new self($data);
-    }
-
-    public function __get(string $name): mixed
-    {
-        return $this->data[$name] ?? null;
-    }
-
-    public function __isset(string $name): bool
-    {
-        return isset($this->data[$name]);
     }
 
     public function hasPlates(): bool
@@ -44,18 +55,18 @@ final class DetectionResult implements \JsonSerializable
         return $this->plates[0] ?? null;
     }
 
+    /** @return string[] */
     public function plateTexts(): array
     {
         return array_map(fn (PlateData $p) => $p->text->fullEn(), $this->plates);
     }
 
-    public function toArray(): array
+    /**
+     * Plates that were detected but belong to a country your account is not
+     * licensed to read. They carry country and position only, never text.
+     */
+    public function hasUnlicensedPlates(): bool
     {
-        return $this->data;
-    }
-
-    public function jsonSerialize(): array
-    {
-        return $this->data;
+        return ! empty($this->data['unlicensed']);
     }
 }

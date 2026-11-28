@@ -1,0 +1,32 @@
+{
+    "success": true,
+    "text": {
+        "plate_code_en": "S",
+        "plate_code_ar": "",
+        "plate_number_en": "2393",
+        "plate_number_ar": "",
+        "characters": [],
+        "confidence": 0.94,
+        "min_char_confidence": 0.9,
+        "plate_number_ar_source": "none",
+        "plate_code_ar_source": "none"
+    },
+    "confidence": 0.94,
+    "attributes": {
+        "country": "uae",
+        "emirate": "dubai",
+        "color": "white",
+        "type": "private",
+        "size": "long",
+        "text_color": "black"
+    },
+    "quality": {
+        "plate_width_px": 220,
+        "plate_height_px": 70,
+        "band": "optimal",
+        "note": "Plate is large enough for a dependable read."
+    },
+    "cost": 0.005,
+    "credits": 1,
+    "timestamp": "2026-11-26T10:30:00.000000"
+}

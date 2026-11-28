@@ -2,8 +2,12 @@
 
 namespace Anpr\LaravelSdk\Data;
 
+use Anpr\LaravelSdk\Data\Concerns\HasData;
+
 final class PlatePosition implements \JsonSerializable
 {
+    use HasData;
+
     public function __construct(
         private readonly array $data,
     ) {}
@@ -11,16 +15,6 @@ final class PlatePosition implements \JsonSerializable
     public static function fromArray(array $data): self
     {
         return new self($data);
-    }
-
-    public function __get(string $name): mixed
-    {
-        return $this->data[$name] ?? null;
-    }
-
-    public function __isset(string $name): bool
-    {
-        return isset($this->data[$name]);
     }
 
     public function width(): int
@@ -31,15 +25,5 @@ final class PlatePosition implements \JsonSerializable
     public function height(): int
     {
         return ($this->data['y2'] ?? 0) - ($this->data['y1'] ?? 0);
-    }
-
-    public function toArray(): array
-    {
-        return $this->data;
-    }
-
-    public function jsonSerialize(): array
-    {
-        return $this->data;
     }
 }

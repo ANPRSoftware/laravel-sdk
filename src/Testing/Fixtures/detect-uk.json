@@ -1,0 +1,47 @@
+{
+    "success": true,
+    "plates_found": 1,
+    "plates": [
+        {
+            "plate_id": 0,
+            "car_id": null,
+            "position": {"x1": 512, "y1": 702, "x2": 760, "y2": 758},
+            "detection_confidence": 0.93,
+            "text": {
+                "plate_code_en": "",
+                "plate_code_ar": "",
+                "plate_number_en": "YF 15 ZGV",
+                "plate_number_ar": "",
+                "characters": [],
+                "confidence": 0.96,
+                "min_char_confidence": 0.91,
+                "plate_number_ar_source": "none",
+                "plate_code_ar_source": "none"
+            },
+            "attributes": {
+                "country": "uk",
+                "emirate": "unknown",
+                "color": "unknown",
+                "type": "current",
+                "size": "unknown",
+                "text_color": "unknown"
+            },
+            "uk": {
+                "valid": true,
+                "format": "current",
+                "format_candidates": ["current"],
+                "nation": "England",
+                "region": "Leeds",
+                "period": "Mar 2015 to Aug 2015",
+                "period_from": "2015-03",
+                "period_to": "2015-08",
+                "personalised_tag": false
+            }
+        }
+    ],
+    "body": null,
+    "unlicensed": [],
+    "cost": 0.005,
+    "credits": 1,
+    "timestamp": "2026-11-26T10:30:00.000000"
+}

@@ -1,22 +1,25 @@
 {
     "tier": "free",
-    "credits_remaining": null,
-    "estimated_requests_remaining": null,
-    "requests_this_month": 3,
-    "plates_detected_this_month": 2,
-    "cost_this_month": 0.0,
+    "plan": "free",
+    "credits": {
+        "balance": 94,
+        "held": 0,
+        "unit": "credits",
+        "unit_price": 0.005,
+        "never_expires": true
+    },
+    "limits": {
+        "monthly_limit": 1000,
+        "requests_remaining": 997,
+        "rate_limit_per_minute": 20
+    },
+    "usage_this_month": {
+        "requests": 3,
+        "plates_detected": 2,
+        "cost": 0.03
+    },
+    "period_days": 30,
     "daily_usage": [
-        {
-            "date": "2026-02-12",
-            "requests": 2,
-            "plates": 1,
-            "cost": 0.0
-        },
-        {
-            "date": "2026-02-13",
-            "requests": 1,
-            "plates": 1,
-            "cost": 0.0
-        }
+        {"date": "2026-11-26", "requests": 3, "plates_detected": 2, "cost": 0.03}
     ]
 }

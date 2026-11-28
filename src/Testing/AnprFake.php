@@ -4,8 +4,13 @@ namespace Anpr\LaravelSdk\Testing;
 
 use Anpr\LaravelSdk\Contracts\AnprClientInterface;
 use Anpr\LaravelSdk\Data\DetectionResult;
-use Anpr\LaravelSdk\Data\UsageResult;
+use Anpr\LaravelSdk\Data\FrameJob;
 use Anpr\LaravelSdk\Data\HealthResult;
+use Anpr\LaravelSdk\Data\PlateLogoResult;
+use Anpr\LaravelSdk\Data\ReadResult;
+use Anpr\LaravelSdk\Data\UsageResult;
+use Anpr\LaravelSdk\Data\VehicleResult;
+use Anpr\LaravelSdk\Enums\Country;
 use PHPUnit\Framework\Assert;
 
 class AnprFake implements AnprClientInterface
@@ -20,6 +25,7 @@ class AnprFake implements AnprClientInterface
 
     // --- Faking responses ---
 
+    /** Used by detect(), and by detectCountry() unless fakeCountryDetection() was called. */
     public function fakeDetection(DetectionResult $result): self
     {
         $this->responses['detect'] = $result;
@@ -27,7 +33,44 @@ class AnprFake implements AnprClientInterface
         return $this;
     }
 
-public function fakeUsage(UsageResult $result): self
+    public function fakeCountryDetection(DetectionResult $result): self
+    {
+        $this->responses['detectCountry'] = $result;
+
+        return $this;
+    }
+
+    public function fakeRead(ReadResult $result): self
+    {
+        $this->responses['read'] = $result;
+
+        return $this;
+    }
+
+    /** Used by car() and body(). */
+    public function fakeCar(VehicleResult $result): self
+    {
+        $this->responses['car'] = $result;
+
+        return $this;
+    }
+
+    /** Used by submitFrame() and frame(). */
+    public function fakeFrame(FrameJob $job): self
+    {
+        $this->responses['frame'] = $job;
+
+        return $this;
+    }
+
+    public function fakePlateLogo(PlateLogoResult $result): self
+    {
+        $this->responses['plateLogo'] = $result;
+
+        return $this;
+    }
+
+    public function fakeUsage(UsageResult $result): self
     {
         $this->responses['usage'] = $result;
 
@@ -43,45 +86,108 @@ public function fakeUsage(UsageResult $result): self
 
     // --- Interface methods ---
 
-    public function detect(mixed $image, array $params = []): DetectionResult
+    public function detect(mixed $image, array $params = [], array $options = []): DetectionResult
     {
-        $this->recorded[] = ['method' => 'detect', 'image' => $image, 'params' => $params];
+        $this->recorded[] = ['method' => 'detect', 'image' => $image, 'params' => $params, 'options' => $options];
 
-        if (isset($this->responses['detect'])) {
-            return $this->responses['detect'];
-        }
-
-        return DetectionResult::fromArray(
-            json_decode(file_get_contents(__DIR__ . '/Fixtures/detect-success.json'), true)
-        );
+        return $this->responses['detect']
+            ?? DetectionResult::fromArray($this->fixture('detect-success'));
     }
 
-public function usage(int $days = 30): UsageResult
+    public function detectCountry(Country|string $country, mixed $image, array $params = [], array $options = []): DetectionResult
+    {
+        $country = $country instanceof Country ? $country->value : strtolower(trim($country));
+
+        $this->recorded[] = [
+            'method'  => 'detectCountry',
+            'country' => $country,
+            'image'   => $image,
+            'params'  => $params,
+            'options' => $options,
+        ];
+
+        return $this->responses['detectCountry']
+            ?? $this->responses['detect']
+            ?? DetectionResult::fromArray(
+                $this->fixture(in_array($country, ['uk', 'gb'], true) ? 'detect-uk' : 'detect-success')
+            );
+    }
+
+    public function read(mixed $image, array $params = [], array $options = []): ReadResult
+    {
+        $this->recorded[] = ['method' => 'read', 'image' => $image, 'params' => $params, 'options' => $options];
+
+        return $this->responses['read']
+            ?? ReadResult::fromArray($this->fixture('read-success'));
+    }
+
+    public function car(mixed $image, array $options = []): VehicleResult
+    {
+        $this->recorded[] = ['method' => 'car', 'image' => $image, 'options' => $options];
+
+        return $this->responses['car']
+            ?? VehicleResult::fromArray($this->fixture('car-success'));
+    }
+
+    public function body(mixed $image): VehicleResult
+    {
+        $this->recorded[] = ['method' => 'body', 'image' => $image];
+
+        return $this->responses['car']
+            ?? VehicleResult::fromArray($this->fixture('car-success'));
+    }
+
+    public function submitFrame(mixed $image, array $params = [], array $options = []): FrameJob
+    {
+        $this->recorded[] = ['method' => 'submitFrame', 'image' => $image, 'params' => $params, 'options' => $options];
+
+        return $this->responses['frame']
+            ?? FrameJob::fromArray(['success' => true, 'job_id' => 'fake-job', 'status' => 'queued']);
+    }
+
+    public function frame(string $jobId): FrameJob
+    {
+        $this->recorded[] = ['method' => 'frame', 'job_id' => $jobId];
+
+        return $this->responses['frame']
+            ?? FrameJob::fromArray([
+                'job_id' => $jobId,
+                'status' => 'done',
+                'result' => $this->fixture('detect-success'),
+            ]);
+    }
+
+    public function frameQueue(): array
+    {
+        $this->recorded[] = ['method' => 'frameQueue'];
+
+        return $this->responses['frameQueue'] ?? ['queue_depth' => 0];
+    }
+
+    public function plateLogo(mixed $image, mixed $logo, array $options = []): PlateLogoResult
+    {
+        $this->recorded[] = ['method' => 'plateLogo', 'image' => $image, 'logo' => $logo, 'options' => $options];
+
+        return $this->responses['plateLogo'] ?? new PlateLogoResult('');
+    }
+
+    public function usage(int $days = 30): UsageResult
     {
         $this->recorded[] = ['method' => 'usage', 'days' => $days];
 
-        if (isset($this->responses['usage'])) {
-            return $this->responses['usage'];
-        }
-
-        return UsageResult::fromArray(
-            json_decode(file_get_contents(__DIR__ . '/Fixtures/usage-free.json'), true)
-        );
+        return $this->responses['usage']
+            ?? UsageResult::fromArray($this->fixture('usage-free'));
     }
 
     public function health(): HealthResult
     {
         $this->recorded[] = ['method' => 'health'];
 
-        if (isset($this->responses['health'])) {
-            return $this->responses['health'];
-        }
-
-        return HealthResult::fromArray([
+        return $this->responses['health'] ?? HealthResult::fromArray([
             'status'    => 'healthy',
             'models'    => ['detection' => true, 'classification' => true, 'ocr' => true],
             'storage'   => true,
-            'timestamp' => now()->toISOString(),
+            'timestamp' => date('Y-m-d\TH:i:s'),
         ]);
     }
 
@@ -89,12 +195,44 @@ public function usage(int $days = 30): UsageResult
 
     public function assertDetectCalled(?int $times = null): self
     {
-        return $this->assertMethodCalled('detect', $times);
+        return $this->assertCalled('detect', $times);
     }
 
-public function assertUsageCalled(?int $times = null): self
+    public function assertDetectCountryCalled(Country|string|null $country = null, ?int $times = null): self
     {
-        return $this->assertMethodCalled('usage', $times);
+        if ($country === null) {
+            return $this->assertCalled('detectCountry', $times);
+        }
+
+        $country = $country instanceof Country ? $country->value : strtolower(trim($country));
+        $calls   = array_filter($this->calls('detectCountry'), fn ($r) => $r['country'] === $country);
+
+        if ($times !== null) {
+            Assert::assertCount($times, $calls, "Expected detectCountry({$country}) to be called {$times} times.");
+        } else {
+            Assert::assertNotEmpty($calls, "Expected detectCountry({$country}) to be called at least once.");
+        }
+
+        return $this;
+    }
+
+    public function assertUsageCalled(?int $times = null): self
+    {
+        return $this->assertCalled('usage', $times);
+    }
+
+    /** Assert any client method was called, e.g. assertCalled('read') or assertCalled('car', 2). */
+    public function assertCalled(string $method, ?int $times = null): self
+    {
+        $calls = $this->calls($method);
+
+        if ($times !== null) {
+            Assert::assertCount($times, $calls, "Expected {$method}() to be called {$times} times.");
+        } else {
+            Assert::assertNotEmpty($calls, "Expected {$method}() to be called at least once.");
+        }
+
+        return $this;
     }
 
     public function assertNothingCalled(): self
@@ -106,36 +244,46 @@ public function assertUsageCalled(?int $times = null): self
 
     public function assertDetectCalledWithParams(array $expectedParams): self
     {
-        return $this->assertMethodCalledWithParams('detect', $expectedParams);
+        return $this->assertCalledWith('detect', 'params', $expectedParams);
     }
 
-    private function assertMethodCalled(string $method, ?int $times): self
+    public function assertDetectCalledWithOptions(array $expectedOptions): self
     {
-        $calls = array_filter($this->recorded, fn ($r) => $r['method'] === $method);
+        return $this->assertCalledWith('detect', 'options', $expectedOptions);
+    }
 
-        if ($times !== null) {
-            Assert::assertCount($times, $calls, "Expected {$method}() to be called {$times} times.");
-        } else {
-            Assert::assertNotEmpty($calls, "Expected {$method}() to be called at least once.");
+    /**
+     * Recorded calls, optionally for one method.
+     *
+     * @return array<int, array<string, mixed>>
+     */
+    public function calls(?string $method = null): array
+    {
+        if ($method === null) {
+            return $this->recorded;
         }
 
-        return $this;
+        return array_values(array_filter($this->recorded, fn ($r) => $r['method'] === $method));
     }
 
-    private function assertMethodCalledWithParams(string $method, array $expectedParams): self
+    private function assertCalledWith(string $method, string $key, array $expected): self
     {
-        $calls = array_filter($this->recorded, fn ($r) => $r['method'] === $method);
         $found = false;
 
-        foreach ($calls as $call) {
-            if (($call['params'] ?? []) === $expectedParams) {
+        foreach ($this->calls($method) as $call) {
+            if (($call[$key] ?? []) === $expected) {
                 $found = true;
                 break;
             }
         }
 
-        Assert::assertTrue($found, "Expected {$method}() to be called with specific params.");
+        Assert::assertTrue($found, "Expected {$method}() to be called with specific {$key}.");
 
         return $this;
+    }
+
+    private function fixture(string $name): array
+    {
+        return json_decode(file_get_contents(__DIR__ . "/Fixtures/{$name}.json"), true);
     }
 }
